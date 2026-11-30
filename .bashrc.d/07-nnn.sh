@@ -6,8 +6,8 @@ n() {
     export NNN_TMPFILE="${XDG_CONFIG_HOME:-$HOME/.config}/nnn/.lastd"
     # Убедимся, что директория существует (на случай, если её нет)
     mkdir -p "$(dirname "$NNN_TMPFILE")"
-    
-    command nnn "$@"
+   # Показывать скрытые файлы при запуске 
+    command nnn -H "$@"
     
     if [ -f "$NNN_TMPFILE" ]; then
         source "$NNN_TMPFILE"
