@@ -36,6 +36,7 @@ alias sz='scrot -s -d 0 'screenshot_%y-%m-%d_%H:%M:%S.png''
 
 alias ppp='python3'
 alias pv='source .venv/bin/activate'
+alias pvg='source ~/.venv/bin/activate'
 
 alias gs='git status'
 alias gc='git clone'
