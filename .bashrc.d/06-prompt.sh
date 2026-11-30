@@ -14,13 +14,13 @@ prompt_my() {
 
     PS1=""
     PS1+="${MAGENTA}"
-    PS1+="╭ ${TIME_COLOR}${small_time}${RESET} ${CYAN}\w\n"
-    PS1+="${MAGENTA}"
-    PS1+="╰⊸ ${RESET}"
+    PS1+="${TIME_COLOR}${small_time}${RESET} \n"
+    PS1+="${CYAN}\w ${MAGENTA}\n"
+    PS1+="${RESET}"
 
 }
 
-PROMPT_COMMAND="prompt_my; history_filter"
+PROMPT_COMMAND="prompt_my"
 # Цвет курсора
 echo -ne "\033]12;#ba9a4c\007"
 #echo -ne "\033]12;#ba9a4c\007\e[4 q"
