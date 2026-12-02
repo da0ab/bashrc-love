@@ -96,6 +96,7 @@
 - [zoxide](https://github.com/ajeetdsouza/zoxide)
 - [lsd](https://github.com/lsd-rs/lsd)
 - [fzf](https://github.com/junegunn/fzf)
+-  atool unrar
 
 `` git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf ``
 
