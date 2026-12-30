@@ -29,4 +29,41 @@ bk() {
     done
 }
 
+new-a() {
+    if [ -z "$1" ]; then
+        echo "Использование: new-a имя='команда'"
+        echo "Пример:       new-a uxn='~/GIT/uxn11/bin/uxn11 ~/GIT/uxn11/noodle.rom'"
+        return 1
+    fi
 
+    # Проверяем, что аргумент содержит '='
+    if [[ "$1" != *=* ]]; then
+        echo "Ошибка: нужен формат имя='команда'"
+        return 1
+    fi
+
+    # Разделяем по первому '='
+    local name="${1%%=*}"
+    local cmd="${1#*=}"
+
+    # Убираем обрамляющие одинарные кавычки, если они есть
+    cmd="${cmd#\'}"
+    cmd="${cmd%\'}"
+
+    local target="$HOME/.bashrc.d/test.sh"
+    mkdir -p "$(dirname "$target")"
+    touch "$target"
+
+    # Экранируем двойные кавычки и обратные слеши внутри команды
+    local escaped_cmd="${cmd//\\/\\\\}"      # \ → \\
+    escaped_cmd="${escaped_cmd//\"/\\\"}"    # " → \"
+
+    # Записываем С ДВОЙНЫМИ кавычками
+    echo "alias ${name}=\"${escaped_cmd}\"" >> "$target"
+
+    # Применяем сразу в текущей сессии
+    eval "alias ${name}=\"${escaped_cmd}\""
+
+    echo "✅ Добавлено в $target:"
+    echo "   alias ${name}=\"${escaped_cmd}\""
+}
